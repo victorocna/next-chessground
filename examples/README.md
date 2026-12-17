@@ -64,13 +64,6 @@ Build the tarball with `npm pack` in the repository root (its `prepare` runs the
 package changes, then `npm install` here again. A `file:..` symlink would give the demo a second copy
 of React and break hooks, so the tarball is deliberate.
 
-Once 2.0 is published, switch the dependency to the registry version and reinstall:
-
-```bash
-npm pkg set dependencies.next-chessground=^2.0.0
-npm install
-```
-
 React stays on 18.3 here on purpose: the package declares `react` `^18 || ^19` as a peer and this app
 is the check that 18 still works.
 
