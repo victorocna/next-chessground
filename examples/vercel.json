@@ -1,0 +1,5 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "installCommand": "cd .. && npx -y npm@12 ci && npx -y npm@12 pack && npx -y npm@12 ci --prefix examples",
+  "buildCommand": "next build"
+}
