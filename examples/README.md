@@ -39,6 +39,10 @@ and `playSound()`. Orientation is a plain `orientation` prop the page owns.
 
 ## Running it
 
+Needs Node 26 and npm 12; `devEngines` in `package.json` stops npm on anything else. `.npmrc` allows
+the one git dependency (`chess.js`, pinned for `chess-moments`), and `allowScripts` runs no install
+scripts.
+
 ```bash
 npm install
 npm run dev
@@ -56,7 +60,7 @@ exactly what `npm pack` would publish:
 "next-chessground": "file:../next-chessground-2.0.0.tgz"
 ```
 
-Build the tarball with `npm pack` in the repository root (its `prepack` runs the build) whenever the
+Build the tarball with `npm pack` in the repository root (its `prepare` runs the build) whenever the
 package changes, then `npm install` here again. A `file:..` symlink would give the demo a second copy
 of React and break hooks, so the tarball is deliberate.
 

@@ -12,18 +12,32 @@
   "author": "",
   "license": "ISC",
   "engines": {
-    "node": ">=20"
+    "node": "26.x"
   },
   "dependencies": {
-    "chess-moments": "^1.6.0",
-    "highlight.js": "^11.3.1",
-    "lodash": "^4.17.21",
-    "next": "^16.2.4",
+    "chess-moments": "^1.6.6",
+    "highlight.js": "^11.13.0",
+    "lodash": "^4.18.1",
+    "next": "^16.5.3",
     "next-chessground": "file:../next-chessground-2.0.0.tgz",
     "react": "^18.3.1",
     "react-dom": "^18.3.1"
   },
   "overrides": {
-    "chess.js": "github:brobert1/chess.js#e7d0b75a366fcc0b0fbea4520dec8960983b8ea1"
+    "chess.js": "git+https://github.com/brobert1/chess.js.git#e7d0b75a366fcc0b0fbea4520dec8960983b8ea1"
+  },
+  "devEngines": {
+    "runtime": {
+      "name": "node",
+      "version": "^26"
+    },
+    "packageManager": {
+      "name": "npm",
+      "version": "^12"
+    }
+  },
+  "allowScripts": {
+    "github:brobert1/chess.js": false,
+    "file:../next-chessground-2.0.0.tgz": false
   }
 }
