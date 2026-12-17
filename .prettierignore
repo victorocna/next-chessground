@@ -3,3 +3,5 @@ src/sound/clips.ts
 package.json
 examples/public/
 README.md
+# compact migration table; Prettier would pad every row to the widest cell
+CHANGELOG.md
