@@ -39,9 +39,8 @@ and `playSound()`. Orientation is a plain `orientation` prop the page owns.
 
 ## Running it
 
-Needs Node 26 and npm 12; `devEngines` in `package.json` stops npm on anything else. `.npmrc` allows
-the one git dependency (`chess.js`, pinned for `chess-moments`), and `allowScripts` runs no install
-scripts.
+Needs Node 26 and npm 12; `devEngines` in `package.json` stops npm on anything else, and
+`allowScripts` runs no install scripts.
 
 ```bash
 npm install
@@ -80,22 +79,3 @@ The worker URL comes from `STOCKFISH_PATH`, exposed through `next.config.js` and
 ```bash
 STOCKFISH_PATH=/my-stockfish.js npm run dev
 ```
-
-## The chess.js override
-
-`package.json` pins `chess.js` through `overrides`:
-
-```json
-"overrides": {
-  "chess.js": "github:brobert1/chess.js#e7d0b75a366fcc0b0fbea4520dec8960983b8ea1"
-}
-```
-
-`chess-moments` (used only by `/shapes`) depends on `github:brobert1/chess.js#master`, and that
-branch has since dropped `getGlyph()`. Without the override the parser throws, `flat()` returns an
-empty array and `/shapes` has nothing to render. Drop the override once `chess-moments` ships against
-a working chess.js.
-
-`lodash` is in `dependencies` for the same reason: `chess-moments/functions/parser.js` requires it
-without declaring it, so the build fails to resolve it unless this app installs it. It is not used by
-any demo code — drop it once `chess-moments` declares its own.
