@@ -4,7 +4,7 @@ All notable changes to this project are documented in this file. The format foll
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and versions follow
 [Semantic Versioning](https://semver.org/).
 
-## [2.0.0] - Unreleased
+## [2.0.0] - 2026-12-17
 
 Complete rewrite as a controlled, declarative board on chessground 10 and chessops. The app owns
 the position and receives validated moves; the board no longer keeps game state of its own.
