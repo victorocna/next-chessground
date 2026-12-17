@@ -1,7 +1,7 @@
 import { Chessground } from '@lichess-org/chessground';
 import type { Api } from '@lichess-org/chessground/api';
 import type { RefObject } from 'react';
-import { useEffect, useMemo, useRef } from 'react';
+import { useEffect, useMemo, useReducer, useRef } from 'react';
 import type { ConfigHandlers } from '../board/board-config';
 import { boardConfig } from '../board/board-config';
 import type { BoardInput, DrawShape, Key, MoveMetadata, Prefs } from '../board/types';
@@ -35,6 +35,7 @@ export const useChessground = (
   const latestShapes = useLatest({ autoShapes, shapes });
   const latestOnMove = useLatest(onMove);
   const latestOnShapesChange = useLatest(onShapesChange);
+  const [resyncs, resync] = useReducer((count: number) => count + 1, 0);
 
   // One stable object for the life of the board: chessground keeps the handlers it was built
   // with, so `after` resyncs through the very object it is a member of.
@@ -46,6 +47,11 @@ export const useChessground = (
         const accept = latestOnMove.current;
         if (accept && !accept(orig, dest, meta)) {
           api.current?.set(boardConfig(latest.current, latestPrefs.current, stable));
+        } else {
+          // A legal move the app never applies (a puzzle refusing a wrong move) would leave the
+          // piece moved and dests cleared. Re-running the sync, batched with the app's own state
+          // update, pushes the fen prop back; when the app did apply it, nothing is pushed.
+          resync();
         }
       },
       onShapesChange: (drawn) => latestOnShapesChange.current?.(drawn),
@@ -107,7 +113,7 @@ export const useChessground = (
     if (pushFen) {
       board.playPremove();
     }
-  }, [handlers, holdPieces, input, prefs, rebuildKey, syncKey]);
+  }, [handlers, holdPieces, input, prefs, rebuildKey, resyncs, syncKey]);
 
   useEffect(() => {
     // fen is a dependency because a new position wipes user-drawn shapes

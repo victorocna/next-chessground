@@ -36,7 +36,7 @@ Upgrading from 1.x? The [changelog](CHANGELOG.md) lists every breaking change an
 
 ## Usage
 
-The app owns the position. The board reports validated moves through `onMove`, and the app feeds the new `fen` back in.
+The app owns the position. The board reports validated moves through `onMove`, and the app feeds the new `fen` back in. A move the app does not apply snaps back, so a puzzle can refuse a wrong move by ignoring it; apply it in the same update (not after an await) to avoid a flicker.
 
 ```jsx
 import { useState } from 'react';

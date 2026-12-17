@@ -2,9 +2,14 @@
 import { act, cleanup, render } from '@testing-library/react';
 import type * as Chessground from '@lichess-org/chessground';
 import type { Api } from '@lichess-org/chessground/api';
+import { userMove } from '@lichess-org/chessground/board';
+import type { Key } from '@lichess-org/chessground/types';
+import { useState } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { Board } from '../src/components/Board';
+import { Chessboard } from '../src/components/Chessboard';
 import { resetPrefsCache } from '../src/prefs/store';
+import { placementOf } from '../src/rules/position';
 
 // The real chessground, with its api kept within reach so a sync can be counted rather than
 // only seen in the DOM.
@@ -35,6 +40,14 @@ const START_BLACK = 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR b KQkq - 1 1';
 const frame = async () => {
   await act(async () => {
     await new Promise((resolve) => requestAnimationFrame(() => resolve(null)));
+  });
+};
+
+// A user move as chessground makes one on drop; it calls `movable.events.after` via setTimeout.
+const userPlays = async (orig: Key, dest: Key) => {
+  await act(async () => {
+    userMove(api().state, orig, dest);
+    await new Promise((resolve) => setTimeout(resolve, 10));
   });
 };
 
@@ -116,5 +129,29 @@ describe('useChessground with a real chessground', () => {
     await frame();
     expect(container.querySelectorAll('coords')).toHaveLength(0);
     expect(container.querySelectorAll('cg-board piece')).toHaveLength(2);
+  });
+
+  it('puts the piece back when the app does not apply a legal move', async () => {
+    // a puzzle refusing a wrong move: onMove fires but the fen prop never changes
+    const onMove = vi.fn();
+    render(<Chessboard fen={START} onMove={onMove} playerColor="white" />);
+    await userPlays('e2', 'e4');
+
+    expect(onMove).toHaveBeenCalledTimes(1);
+    expect(api().getFen()).toBe(placementOf(START));
+    expect(api().state.turnColor).toBe('white');
+    expect(api().state.movable.dests?.size).toBe(10);
+  });
+
+  it('keeps the move when the app applies it', async () => {
+    const App = () => {
+      const [fen, setFen] = useState(START);
+      return <Chessboard fen={fen} onMove={(move) => setFen(move.fen)} playerColor="white" />;
+    };
+    render(<App />);
+    await userPlays('e2', 'e4');
+
+    expect(api().getFen()).toBe('rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR');
+    expect(api().state.turnColor).toBe('black');
   });
 });
