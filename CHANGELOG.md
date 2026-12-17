@@ -4,6 +4,8 @@ All notable changes to this project are documented in this file. The format foll
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and versions follow
 [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
 ## [2.0.0] - 2026-12-17
 
 Complete rewrite as a controlled, declarative board on chessground 10 and chessops. The app owns
@@ -46,6 +48,8 @@ the position and receives validated moves; the board no longer keeps game state 
 - Promotion picker drawn over the board on the promotion file, with Escape and backdrop cancel,
   a `labels` prop for translations and auto-queen on premove.
 - Premoves that survive unrelated re-syncs of the board.
+- Snap-back of a legal move the app does not apply in `onMove`, so a puzzle can refuse a wrong
+  move by leaving `fen` unchanged.
 - Drawn arrows end on the square where the pointer is released (`shapes`, `autoShapes`,
   `onShapesChange`).
 - Shared, validated preference store (`useBoardPrefs`, `readPrefs`, `writePrefs`,
@@ -84,6 +88,9 @@ the position and receives validated moves; the board no longer keeps game state 
 | `constants.initialFen`, `constants.emptyFen`     | `INITIAL_FEN`, `EMPTY_FEN`                                                               |
 | `isValidFen(fen)`                                | `isValidFen(fen, variant?)`, unchanged for standard chess                                |
 
-## [1.5.2] and earlier
+## 1.5.2 and earlier
 
 Not tracked in this file. See the git history.
+
+[Unreleased]: https://github.com/victorocna/next-chessground/compare/v2.0.0...HEAD
+[2.0.0]: https://github.com/victorocna/next-chessground/compare/v1.5.2...v2.0.0
